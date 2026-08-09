@@ -289,45 +289,150 @@ export default function Home({
               </Heading>
 
               <Text color="gray.700">
-                Poisoned Paradise is grounded in research on social engineering,
-                phishing awareness, romance scams, and the human factors that
-                influence cybersecurity decisions. These sources shape the
-                story, vocabulary, red flags, and interactive choices throughout
-                the project.
+                Poisoned Paradise is grounded in research on data poisoning,
+                adversarial machine learning, and backdoor attacks against
+                trained models. These sources helped shape the story’s central
+                premise — a matchmaking algorithm that has been deliberately
+                manipulated — along with its vocabulary, red flags, and
+                interactive choices.
               </Text>
 
               <Text color="gray.600">
-                Akeiber explains how modern social engineering attacks combine
-                technical tools with behavioral tactics such as phishing,
-                impersonation, and manipulation. This supports the project’s
-                focus on how attackers exploit psychology, trust, and emotion
-                rather than relying only on technical vulnerabilities.
+                Biggio, Nelson, and Laskov demonstrated that an attacker who can
+                inject crafted training data can deliberately shift a model’s
+                decision boundary to produce a chosen outcome.{" "}
+                <Text as="span" color="pink.600" fontWeight="bold">
+                  [1]
+                </Text>{" "}
+                This foundational poisoning-attack research supports the
+                project’s premise that the Matchmaker’s compatibility scores
+                could be deliberately skewed rather than naturally biased.
               </Text>
 
               <Text color="gray.600">
-                Hatfield provides a framework for understanding how social
-                engineering has evolved as a cybersecurity concept. This source
-                helped guide the project’s use of terms such as phishing, scams,
-                manipulation, and deception while showing why these attacks are
-                effective against real people and organizations.
+                Gu, Dolan-Gavitt, and Garg showed how a backdoor can be hidden
+                inside a model during training and later triggered on
+                attacker-chosen inputs while the model still performs normally
+                otherwise.{" "}
+                <Text as="span" color="pink.600" fontWeight="bold">
+                  [2]
+                </Text>{" "}
+                This helped shape the idea that the villa’s algorithm could look
+                trustworthy on the surface while quietly serving a hidden
+                objective.
               </Text>
 
               <Text color="gray.600">
-                Iovine’s article on romance scams connects directly to the
-                romance-themed structure of Poisoned Paradise. It explains how
-                scammers build emotional trust through dating apps and social
-                media before asking for money, access, or personal information.
-                This helped shape the project’s focus on charm, attachment, and
-                warning signs.
+                Shafahi et al. introduced clean-label poisoning attacks that
+                target a single individual’s outcome without degrading the
+                model’s overall performance or requiring control over labeling.
+                <Text as="span" color="pink.600" fontWeight="bold">
+                  {" "}
+                  [3]
+                </Text>{" "}
+                This supports the project’s focus on how Gemma and Rex could be
+                singled out and targeted while the matchmaking system appeared
+                to work correctly for everyone else.
               </Text>
 
               <Text color="gray.600">
-                Wang, Sun, and Zhu provide a strong definition of social
-                engineering and emphasize the role of human factors in
-                cybersecurity. Their work helped inform the project’s vocabulary
-                and its focus on how attackers exploit trust, authority,
-                curiosity, deception, and emotional responses.
+                NIST’s adversarial machine learning taxonomy defines and
+                organizes poisoning, backdoor, and evasion attacks alongside
+                corresponding mitigations and monitoring strategies.{" "}
+                <Text as="span" color="pink.600" fontWeight="bold">
+                  [4]
+                </Text>{" "}
+                This helped inform the project’s vocabulary and its final act,
+                where monitoring and traceable decoys are used to expose the
+                operative behind the poisoned match.
               </Text>
+
+              <VStack align="start" spacing={2} w="full" pt={1}>
+                <Text fontSize="sm" color="gray.600">
+                  <Text as="span" color="pink.600" fontWeight="bold">
+                    [1]
+                  </Text>{" "}
+                  Biggio, B., Nelson, B., & Laskov, P. (2012).{" "}
+                  <em>Poisoning attacks against support vector machines.</em>{" "}
+                  Proceedings of the 29th International Conference on Machine
+                  Learning (ICML 2012).{" "}
+                  <Text
+                    as="a"
+                    href="https://doi.org/10.48550/arXiv.1206.6389"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    color="gray.600"
+                  >
+                    https://doi.org/10.48550/arXiv.1206.6389
+                  </Text>
+                </Text>
+
+                <Text fontSize="sm" color="gray.600">
+                  <Text as="span" color="pink.600" fontWeight="bold">
+                    [2]
+                  </Text>{" "}
+                  Gu, T., Dolan-Gavitt, B., & Garg, S. (2019).{" "}
+                  <em>
+                    BadNets: Identifying vulnerabilities in the machine learning
+                    model supply chain.
+                  </em>{" "}
+                  arXiv.{" "}
+                  <Text
+                    as="a"
+                    href="https://doi.org/10.48550/arXiv.1708.06733"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    color="gray.600"
+                  >
+                    https://doi.org/10.48550/arXiv.1708.06733
+                  </Text>
+                </Text>
+
+                <Text fontSize="sm" color="gray.600">
+                  <Text as="span" color="pink.600" fontWeight="bold">
+                    [3]
+                  </Text>{" "}
+                  Shafahi, A., Huang, W. R., Najibi, M., Suciu, O., Studer, C.,
+                  Dumitras, T., & Goldstein, T. (2018).{" "}
+                  <em>
+                    Poison frogs! Targeted clean-label poisoning attacks on
+                    neural networks.
+                  </em>{" "}
+                  Advances in Neural Information Processing Systems (NeurIPS
+                  2018).{" "}
+                  <Text
+                    as="a"
+                    href="https://doi.org/10.48550/arXiv.1804.00792"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    color="gray.600"
+                  >
+                    https://doi.org/10.48550/arXiv.1804.00792
+                  </Text>
+                </Text>
+
+                <Text fontSize="sm" color="gray.600">
+                  <Text as="span" color="pink.600" fontWeight="bold">
+                    [4]
+                  </Text>{" "}
+                  Vassilev, A., Oprea, A., Fordyce, A., & Andersen, H. (2024).{" "}
+                  <em>
+                    Adversarial machine learning: A taxonomy and terminology of
+                    attacks and mitigations
+                  </em>{" "}
+                  (NIST AI 100-2e2023). National Institute of Standards and
+                  Technology.{" "}
+                  <Text
+                    as="a"
+                    href="https://doi.org/10.6028/NIST.AI.100-2e2023"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    color="gray.600"
+                  >
+                    https://doi.org/10.6028/NIST.AI.100-2e2023
+                  </Text>
+                </Text>
+              </VStack>
             </VStack>
           </Box>
 
