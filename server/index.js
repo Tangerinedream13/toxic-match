@@ -14,17 +14,65 @@ const episodes = [
       "Gemma arrives at Poisoned Paradise and discovers the algorithm keeps pairing her with Rex while embedding suspiciously specific prompts about his work, credentials, routines, and security controls.",
     lesson:
       "A recommendation can be nudged by poisoned inputs, so provenance and corroboration matter as much as the match itself.",
+    scenes: [
+      {
+        id: "arrival",
+        text: "The boat pulls up to Paradise Island at golden hour, and Gemma steps onto the dock in a white sundress with the cameras already rolling. She barely catches her breath before the villa's welcome tablet lights up: “Welcome, Gemma. The Matchmaker has already found your first connection.”",
+      },
+      {
+        id: "reveal",
+        text: "She scrolls to the profile and freezes. Rex. Her Rex — the Cyber Steel security engineer she dated two years ago, the one whose spare key is still somewhere in a junk drawer. The compatibility score glows at 98%, higher than anyone else's on the board, and the producers are already filming her reaction.",
+      },
+      {
+        id: "questions",
+        text: "That night, the Matchmaker sends her tonight's “icebreaker” questions to ask Rex on their first date: What project is he leading at Cyber Steel right now? Does he still use the same password manager? What time does he usually log off from remote work? They read less like flirty prompts and more like a target profile.",
+      },
+      {
+        id: "suspicion",
+        text: "Gemma has spent three seasons of reality TV learning to spot a script when she sees one. This isn't chemistry — it's reconnaissance. And someone wants her to be the one holding the microphone.",
+      },
+    ],
+    vocabulary: [
+      {
+        term: "provenance",
+        definition:
+          "The origin and history of a piece of data — where it came from and who touched it before you saw it.",
+      },
+      {
+        term: "trust",
+        definition:
+          "Confidence that a person, system, or piece of information will behave as claimed. It should be earned through evidence, not assumed.",
+      },
+      {
+        term: "manipulation",
+        definition:
+          "Deliberately influencing someone's beliefs or actions through deceptive or hidden means rather than honest persuasion.",
+      },
+      {
+        term: "data poisoning",
+        definition:
+          "Deliberately injecting false or crafted data into a system, like a matchmaking algorithm, to corrupt its output or bias its decisions.",
+      },
+    ],
     choices: [
       {
         id: "profile",
         title: "Inspect the match source",
         detail:
           "Trace where the pairing and trust questions are really coming from.",
+        outcome:
+          "Gemma corners a production assistant and asks who actually built tonight's match. She learns the Matchmaker's recommendation feed pulls from an unnamed “sponsor data partner” — and that compatibility scores between her and Rex spiked the same day that partner's feed was updated. It's the first thread she can pull.",
+        lesson:
+          "Before trusting a recommendation, ask where its inputs came from. An algorithm is only as trustworthy as the data — and the hands — behind it.",
       },
       {
         id: "timing",
         title: "Compare the prompts",
         detail: "Look for patterns in the questions that reveal manipulation.",
+        outcome:
+          "Gemma lines up tonight's icebreaker questions against last season's and the pattern jumps out immediately: every question drilling into Rex's work, credentials, and routines was added in the last 48 hours, right after their names were paired. Real chemistry doesn't come with a change log.",
+        lesson:
+          "Poisoned inputs often leave a timestamp. A sudden, narrow shift in what a system asks or recommends is itself a red flag.",
       },
     ],
   },

@@ -56,6 +56,33 @@ export default function PlayAct2({ onBack, onGoEpisode3 }) {
             </Button>
           </HStack>
 
+          <Box
+            borderRadius="2xl"
+            overflow="hidden"
+            border="1px solid"
+            borderColor="pink.100"
+            boxShadow="md"
+            bg="linear-gradient(135deg, #fff1f6 0%, #fff8fb 48%, #fef2f2 100%)"
+            display="flex"
+            alignItems="center"
+            justifyContent="center"
+            px={6}
+            py={{ base: 8, md: 10 }}
+            textAlign="center"
+          >
+            <VStack spacing={1}>
+              <Text fontSize="sm" color="pink.600" fontWeight="semibold">
+                Episode 2
+              </Text>
+              <Heading size="lg" color="gray.800">
+                {act?.name || "Trouble in Paradise"}
+              </Heading>
+              <Text color="pink.600" fontWeight="semibold">
+                Situationship
+              </Text>
+            </VStack>
+          </Box>
+
           <Stack gap={3}>
             <Text color="gray.700">
               {act?.intro ||
