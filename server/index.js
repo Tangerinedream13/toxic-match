@@ -85,6 +85,23 @@ const episodes = [
       "Gemma realizes the dating game is actually a social-engineering operation, tells Rex the truth, and they decide to feed the operative fake credentials, fabricated Cyber Steel project names, false vulnerabilities, and decoy files with a clear audit trail.",
     lesson:
       "Deception can be exposed by giving an attacker believable but traceable information they think is valuable, then watching the telemetry.",
+    vocabulary: [
+      {
+        term: "social engineering",
+        definition:
+          "Manipulating a person, rather than a system, into revealing information or taking an action that benefits the attacker.",
+      },
+      {
+        term: "honeytokens",
+        definition:
+          "Fake credentials, files, or records planted specifically to be stolen, so that any use of them reveals an intruder.",
+      },
+      {
+        term: "traceability",
+        definition:
+          "The ability to follow a piece of data or an action back to its source, confirming who touched it and when.",
+      },
+    ],
     choices: [
       {
         id: "audit",
@@ -109,6 +126,23 @@ const episodes = [
       "The operative uses the fake credentials, Cyber Steel’s monitoring system lights up, and Gemma and Rex reveal that they poisoned the mission back. Gemma’s line lands cleanly: ‘You thought you were using me to steal Rex’s secrets. We were using you to reveal yours.’",
     lesson:
       "Trust can be rebuilt when verification, restraint, and a shared plan turn manipulation back on the manipulator.",
+    vocabulary: [
+      {
+        term: "monitoring",
+        definition:
+          "Continuously observing systems and activity so that unusual behavior — like someone using a decoy credential — is caught as it happens.",
+      },
+      {
+        term: "corroboration",
+        definition:
+          "Confirming a claim or piece of evidence using an independent second source before treating it as true.",
+      },
+      {
+        term: "trust repair",
+        definition:
+          "Rebuilding confidence between people or systems after deception, through transparency, verification, and consistent follow-through.",
+      },
+    ],
     choices: [
       {
         id: "investigate",

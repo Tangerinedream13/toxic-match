@@ -32,7 +32,12 @@ export default function PlayAct1({ onGoHome, onGoEpisode2 }) {
 
   const handleBack = () => {
     if (isStoryDone) {
-      setSelectedChoice(null);
+      if (selectedChoice) {
+        setSelectedChoice(null);
+        return;
+      }
+
+      setSceneIndex((index) => index - 1);
       return;
     }
 
@@ -114,13 +119,21 @@ export default function PlayAct1({ onGoHome, onGoEpisode2 }) {
                     Scene {sceneIndex + 1} of {scenes.length}
                   </Text>
                   <Text color="gray.700">{scenes[sceneIndex].text}</Text>
-                  <Button
-                    alignSelf="start"
-                    colorScheme="pink"
-                    onClick={() => setSceneIndex((index) => index + 1)}
-                  >
-                    Continue
-                  </Button>
+                  <HStack>
+                    <Button
+                      variant="ghost"
+                      colorScheme="gray"
+                      onClick={handleBack}
+                    >
+                      ← Back
+                    </Button>
+                    <Button
+                      colorScheme="pink"
+                      onClick={() => setSceneIndex((index) => index + 1)}
+                    >
+                      Continue
+                    </Button>
+                  </HStack>
                 </>
               )}
 

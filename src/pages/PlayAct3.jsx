@@ -13,6 +13,7 @@ import {
 export default function PlayAct3({ onBack }) {
   const [act, setAct] = useState(null);
   const [selectedChoice, setSelectedChoice] = useState(null);
+  const [activeTerm, setActiveTerm] = useState(null);
 
   useEffect(() => {
     fetch("/api/story/3")
@@ -20,6 +21,9 @@ export default function PlayAct3({ onBack }) {
       .then((data) => setAct(data))
       .catch(() => setAct(null));
   }, []);
+
+  const vocabulary = act?.vocabulary || [];
+  const activeEntry = vocabulary.find((item) => item.term === activeTerm);
 
   return (
     <Box minH="100vh" bg="pink.50" display="flex" justifyContent="center" p={6}>
@@ -98,16 +102,55 @@ export default function PlayAct3({ onBack }) {
             </Text>
 
             <Box display="flex" flexWrap="wrap" gap={2}>
-              <Badge colorScheme="pink" px={3} py={1} borderRadius="full">
-                monitoring
-              </Badge>
-              <Badge colorScheme="pink" px={3} py={1} borderRadius="full">
-                corroboration
-              </Badge>
-              <Badge colorScheme="pink" px={3} py={1} borderRadius="full">
-                trust repair
-              </Badge>
+              {vocabulary.map((item) => {
+                const isSelected = activeTerm === item.term;
+
+                return (
+                  <Badge
+                    key={item.term}
+                    colorScheme="red"
+                    variant={isSelected ? "solid" : "subtle"}
+                    px={3}
+                    py={1}
+                    borderRadius="full"
+                    cursor="pointer"
+                    onClick={() =>
+                      setActiveTerm((prev) =>
+                        prev === item.term ? null : item.term,
+                      )
+                    }
+                  >
+                    {item.term}
+                  </Badge>
+                );
+              })}
             </Box>
+
+            {activeEntry ? (
+              <Box
+                mt={3}
+                bg="gray.50"
+                border="1px solid"
+                borderColor="gray.200"
+                borderRadius="lg"
+                p={4}
+              >
+                <Text
+                  fontWeight="bold"
+                  color="gray.800"
+                  textTransform="capitalize"
+                >
+                  {activeEntry.term}
+                </Text>
+                <Text color="gray.700" mt={1}>
+                  {activeEntry.definition}
+                </Text>
+              </Box>
+            ) : (
+              <Text color="gray.500" fontSize="sm" mt={2}>
+                Click a vocabulary term to see its definition.
+              </Text>
+            )}
           </Box>
 
           <Box
@@ -128,7 +171,13 @@ export default function PlayAct3({ onBack }) {
             </Text>
           </Box>
 
+          <Box borderTop="1px solid" borderColor="gray.200" />
+
           <Stack gap={3}>
+            <Button variant="ghost" colorScheme="gray" onClick={onBack}>
+              ← Back
+            </Button>
+
             <Text fontWeight="semibold" color="gray.700">
               What should happen in the final confrontation?
             </Text>
